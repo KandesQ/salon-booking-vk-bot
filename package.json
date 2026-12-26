@@ -1,0 +1,25 @@
+{
+  "name": "salon-booking-vk-bot",
+  "version": "1.0.0",
+  "description": "Salon booking bot for VK social network",
+  "license": "ISC",
+  "author": "Fedor Kapranov",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node src/app.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^1.0.0-rc.6",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "drizzle-kit": "^1.0.0-rc.6",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
