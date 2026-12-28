@@ -1,9 +1,8 @@
-import express from 'express'
-
 import "dotenv/config"
 import { drizzle } from "drizzle-orm/postgres"
+import { VK } from 'vk-io';
 
-
+// ----- DB instantiation -----
 const {
   POSTGRES_USER,
   POSTGRES_PASSWORD,
@@ -27,10 +26,29 @@ export const db = drizzle({
         url: DATABASE_URL,
     }
 })
+// ----- DB instantiation -----
 
 
-export const app = express()
-
-app.listen(3000, () => {
-    console.log("Server is running on port 3000")
+// ----- Command Aggregation Root -----
+const vk = new VK({
+  token: String(process.env.VK_ACCESS_KEY)
 })
+
+// Add new command here...
+const appCommands = {
+    start: "Начать",
+
+}
+
+vk.updates.on("message_new", async ctx => {
+  const cmd: String = String(ctx.text?.trim())
+  
+  switch (cmd)
+  {
+    // Add command handler here...
+  }
+})
+// ----- Command Aggregation Root -----
+
+
+vk.updates.start()
